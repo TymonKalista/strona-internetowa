@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Chess Stats{% endblock %}</title>
+</head>
+<style>
+    body {
+        background-color:  rgb(144, 219, 144);
+        text-align: center;
+    }
+</style>
+<body>
+    <header>
+        <h1>Chess API App</h1>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('list_history') }}">Historia wyszukiwań</a>
+        <a href="{{ url_for('add_search') }}">Szukaj gracza</a>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}
+        <p2>Ta aplikacja sprawdza win-ratio podanej osoby na Chess.com, </p2>
+        <p3>Autorzy: Tymon i Kamil</p3>
+    {% endblock %}
+
+</body>
+</html>

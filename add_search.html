@@ -1,0 +1,16 @@
+{% extends "index.html" %}
+{% block title %}Dodaj wyszukiwanie{% endblock %}
+{% block content %}
+<style>
+    body {
+        background-color:  rgb(144, 219, 144);
+        text-align: center;
+    }
+</style>
+    <h2>Pobierz dane z Chess.com</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Nick gracza..." required/>
+        <button type="submit">Pobierz i zapisz</button>
+    </form>
+    <a href="{{ url_for('list_history') }}">Powrót</a>
+{% endblock %}

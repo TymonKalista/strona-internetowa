@@ -1,0 +1,26 @@
+{% extends "index.html" %}
+{% block title %}Historia{% endblock %}
+{% block content %}
+<style>
+    body {
+        background-color: rgb(144, 219, 144);
+        text-align: center;
+    }
+</style>
+    <h2>Ostatnio sprawdzani gracze</h2>
+    <a href="{{ url_for('add_search') }}">Szukaj nowego gracza</a>
+    
+    {% if searches|length == 0 %}
+        <p>Brak historii wyszukiwań.</p>
+    {% else %}
+    <ul>
+        {% for s in searches %}
+        <li>
+            <strong>{{ s.username }}</strong>: 
+            W: {{ s.win_count }} | L: {{ s.loss_count }} | D: {{ s.draw_count }}
+            <small>({{ s.created_at }})</small>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+{% endblock %}
